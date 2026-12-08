@@ -1,0 +1,5 @@
+# xojimurodbektemirov.uz — xavfsizlik bo'yicha aloqa (RFC 9116)
+Contact: https://t.me/bektemirov_x
+Expires: 2027-12-08T00:00:00.000Z
+Preferred-Languages: uz, ru, en
+Canonical: https://xojimurodbektemirov.uz/.well-known/security.txt
