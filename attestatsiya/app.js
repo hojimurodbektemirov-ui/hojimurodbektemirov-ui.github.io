@@ -62,11 +62,11 @@ function spark(vals,bars){if(vals.length<2)return `<svg viewBox="0 0 100 36" pre
 function gauge(score){
   const cx=120,cy=130,r=94,a=v=>Math.PI*(1-v/100),P=v=>[cx+r*Math.cos(a(v)),cy-r*Math.sin(a(v))];
   const arc=(v0,v1)=>{const[p,q]=[P(v0),P(v1)];return `M${p[0].toFixed(1)} ${p[1].toFixed(1)}A${r} ${r} 0 0 1 ${q[0].toFixed(1)} ${q[1].toFixed(1)}`};
-  const t1=[cx+(r-18)*Math.cos(a(86)),cy-(r-18)*Math.sin(a(86))],t2=[cx+(r+12)*Math.cos(a(86)),cy-(r+12)*Math.sin(a(86))],col=score>=86?"#3cc47c":"#5eead4";
-  $("#gauge").innerHTML=`<path d="${arc(0,100)}" fill="none" stroke="#134e48" stroke-width="18" stroke-linecap="round"/>${score>0?`<path d="${arc(0,Math.max(1,score))}" fill="none" stroke="${col}" stroke-width="18" stroke-linecap="round"/>`:""}
-  <line x1="${t1[0]}" y1="${t1[1]}" x2="${t2[0]}" y2="${t2[1]}" stroke="#ffc83d" stroke-width="3" stroke-linecap="round"/><text x="${t2[0]+4}" y="${t2[1]-2}" fill="#ffc83d" style="font:600 12px var(--mono)">86</text>
-  <text x="${cx}" y="${cy-14}" text-anchor="middle" fill="#fff" style="font:700 52px var(--hf)">${score}</text><text x="${cx}" y="${cy+12}" text-anchor="middle" fill="#9cc5bf" style="font:500 13px Manrope,system-ui,sans-serif">taxminiy ball / 100</text>
-  <text x="${cx-r}" y="${cy+30}" text-anchor="middle" fill="#6c9c95" style="font:500 11px var(--mono)">0</text><text x="${cx+r}" y="${cy+30}" text-anchor="middle" fill="#6c9c95" style="font:500 11px var(--mono)">100</text>`;
+  const t1=[cx+(r-18)*Math.cos(a(86)),cy-(r-18)*Math.sin(a(86))],t2=[cx+(r+12)*Math.cos(a(86)),cy-(r+12)*Math.sin(a(86))],col=score>=86?"#3cc47c":"#ffb27a";
+  $("#gauge").innerHTML=`<path d="${arc(0,100)}" fill="none" stroke="#343a42" stroke-width="18" stroke-linecap="round"/>${score>0?`<path d="${arc(0,Math.max(1,score))}" fill="none" stroke="${col}" stroke-width="18" stroke-linecap="round"/>`:""}
+  <line x1="${t1[0]}" y1="${t1[1]}" x2="${t2[0]}" y2="${t2[1]}" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/><text x="${t2[0]+4}" y="${t2[1]-2}" fill="#ffd166" style="font:600 12px var(--mono)">86</text>
+  <text x="${cx}" y="${cy-14}" text-anchor="middle" fill="#fff" style="font:700 52px var(--hf)">${score}</text><text x="${cx}" y="${cy+12}" text-anchor="middle" fill="#a9afb8" style="font:500 13px Manrope,system-ui,sans-serif">taxminiy ball / 100</text>
+  <text x="${cx-r}" y="${cy+30}" text-anchor="middle" fill="#7b828c" style="font:500 11px var(--mono)">0</text><text x="${cx+r}" y="${cy+30}" text-anchor="middle" fill="#7b828c" style="font:500 11px var(--mono)">100</text>`;
   $("#gauge").setAttribute("aria-label","Taxminiy ball: "+score+" / 100");
 }
 
@@ -189,14 +189,14 @@ function route(s,W,H,tip,S){
   let g=`<path d="${smooth(all)}" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/><path d="${smooth(all)}" fill="none" stroke="var(--card)" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>`;
   if(reach>0)g+=`<path class="dr" pathLength="1" d="${smooth(all.slice(0,reach+(reach===n?1:0)))}" fill="none" stroke="var(--yellow)" stroke-width="10" stroke-linecap="round"/>`;
   const R=19,C=2*Math.PI*R;
-  g+=TK.map((k,i)=>{const[x,y]=pts[i],p=v[i],col=p>=.86?"var(--yellow)":p>0?"var(--h3)":"var(--h0)",lab=vert?(Math.sin(i*1.1)>=0?-1:1):(i%2?1:-1);
+  g+=TK.map((k,i)=>{const[x,y]=pts[i],p=v[i],col=p>=.86?"var(--yellow)":p>0?"var(--blue)":"var(--h0)",lab=vert?(Math.sin(i*1.1)>=0?-1:1):(i%2?1:-1);
     const tx=vert?x+lab*(R+12):x,ty=vert?y+5:y+lab*(R+20)+(lab>0?8:0),anc=vert?(lab<0?"end":"start"):"middle";
     return `<g class="st" data-i="${i}" tabindex="0" role="button" aria-label="${esc(TOP[k])}: ${Math.round(p*100)}%"><circle cx="${x}" cy="${y}" r="${R+6}" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/><circle class="o" cx="${x}" cy="${y}" r="${R}" fill="var(--card)" stroke="var(--h0)" stroke-width="4"/>
     ${p>0?`<circle cx="${x}" cy="${y}" r="${R}" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(p*C).toFixed(1)} ${C}" transform="rotate(-90 ${x} ${y})"/>`:""}
     <text x="${x}" y="${y+4}" text-anchor="middle" style="fill:var(--ink);font:700 12px var(--mono)">${i+1}</text>
     <text x="${tx}" y="${ty}" text-anchor="${anc}" style="fill:var(--ink);font-weight:700;font-size:13px">${SHORT[k]} <tspan style="fill:var(--mut);font:500 12px var(--mono)">${Math.round(p*100)}%</tspan></text></g>`}).join("");
   const[fx,fy]=fin,done=reach===n;
-  g+=`<g><circle cx="${fx}" cy="${fy}" r="26" fill="${done?"var(--yellow)":"var(--navy)"}" stroke="var(--yellow)" stroke-width="3"/><text x="${fx}" y="${fy+5}" text-anchor="middle" fill="${done?"#0f2422":"#ffc83d"}" style="font:700 14px var(--hf)">100</text></g>`;
+  g+=`<g><circle cx="${fx}" cy="${fy}" r="26" fill="${done?"var(--yellow)":"var(--navy)"}" stroke="var(--yellow)" stroke-width="3"/><text x="${fx}" y="${fy+5}" text-anchor="middle" fill="${done?"#1a1d21":"#ffd166"}" style="font:700 14px var(--hf)">100</text></g>`;
   s.innerHTML=g;
   const open=t=>{const st=t.closest(".st");if(st){openLesson(TK[+st.dataset.i]);location.hash="darslar"}};
   s.onclick=e=>open(e.target);s.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open(e.target)}};

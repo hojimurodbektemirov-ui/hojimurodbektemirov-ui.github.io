@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AttestatsiyaPRO — Informatika</title>
-<meta name="claude:search" content="Informatika o'qituvchilari attestatsiyasiga tayyorlanish platformasi: 13 mavzu bo'yicha darslar, 400 dan ortiq savol bilan mashq, vaqtli sinov testi va xatolar ustida ishlash. To'q dengiz-yashil katakli taxta, oltin belgilar va oq sahifalar uslubida, natijalar grafiklar bilan ko'rsatiladi: tayyorlik o'lchagichi, ballar dinamikasi, mavzular radar diagrammasi, faollik xaritasi. Test trenajyori va o'quv analitikasi paneli.">
-<meta name="theme-color" content="#0b3d3a">
+<meta name="claude:search" content="Informatika o'qituvchilari attestatsiyasiga tayyorlanish platformasi: 13 mavzu bo'yicha darslar, 400 dan ortiq savol bilan mashq, vaqtli sinov testi va xatolar ustida ishlash. Grafit katakli taxta, apelsin tugmalar va sariq belgilar uslubida, natijalar grafiklar bilan ko'rsatiladi: tayyorlik o'lchagichi, ballar dinamikasi, mavzular radar diagrammasi, faollik xaritasi. Test trenajyori va o'quv analitikasi paneli.">
+<meta name="theme-color" content="#1f2328">
 <meta name="description" content="Informatika o'qituvchilari attestatsiyasiga tayyorgarlik: 13 mavzu bo'yicha darslar, 417 savol, vaqtli sinov testi va natijalar tahlili grafiklarda.">
 <meta property="og:title" content="AttestatsiyaPRO — Informatika attestatsiyasi trenajyori">
 <meta property="og:description" content="Informatika attestatsiyasiga 100 ballik tayyorgarlik: darslar, mashq, sinov testi va grafikli tahlil.">
@@ -13,22 +13,22 @@
 <meta property="og:type" content="website">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b7a6e'/%3E%3Cpath d='M8.5 16.5l5 5 10-11' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23c84b0c'/%3E%3Cpath d='M8.5 16.5l5 5 10-11' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE  AttestatsiyaPRO: o'qituvchi uchun sokin, aniq murabbiy
    IDEA   o'qituvchining shaxsiy "terminal"i: navy katakli taxtada tayyorlik hisobotini chiqaradi
    PICTURE terminal oynasidagi tayyorlik o'lchagichi (86 chegarasi bilan) va 40 doirachali javob varaqasi; ostida grafiklar devori
-   COLOUR dengiz-yashil #0b3d3a taxtalar, oq-kulrang #f2f5f4 sahifa, teal #0b7a6e harakat, yalpiz #5eead4 urg'u, oltin #ffc83d muhr
+   COLOUR grafit #1f2328 taxtalar, och #f5f5f4 sahifa, apelsin #c84b0c harakat, sariq #ffd166 muhr; grafiklar grafit-ko'k shkalada, apelsin faqat urg'u
    TYPE   Unbounded sarlavhalar + Manrope matn + JetBrains Mono raqam va kod; LAYOUT navy bosh qism, krem bandlarda grafiklar, telefonda bir ustun */
 :root{color-scheme:light dark;
---bg:light-dark(#f2f5f4,#051816);--ink:light-dark(#0f2422,#e6f2ef);--mut:light-dark(#566b67,#93aba7);
---card:light-dark(#ffffff,#0a2422);--zone:light-dark(#e6eeeb,#081f1d);--line:light-dark(#dcd5c5,#134e48);--grid:light-dark(#e3ebe8,#10302d);
---navy:#0b3d3a;--blue:#0b7a6e;--blueH:#096459;--blueT:light-dark(#0b7468,#5eead4);--hl:#5eead4;--yellow:#ffc83d;
+--bg:light-dark(#f5f5f4,#121417);--ink:light-dark(#1a1d21,#eceef1);--mut:light-dark(#5f646b,#a1a7af);
+--card:light-dark(#ffffff,#1a1e22);--zone:light-dark(#ebeae7,#16191c);--line:light-dark(#dcd5c5,#343a42);--grid:light-dark(#e8e7e3,#23282d);
+--navy:#1f2328;--blue:#c84b0c;--blueH:#a93f0a;--blueT:light-dark(#b8460c,#ff9a5a);--hl:#ffb27a;--yellow:#ffd166;
 --ok:light-dark(#0b7a3e,#4fd18b);--okf:light-dark(#12a150,#3cc47c);--okbg:light-dark(#e1f4e8,#0f2a1d);--bad:light-dark(#b42318,#ff8a80);--badf:light-dark(#dc3c3d,#eb6263);--badbg:light-dark(#fbe9e6,#2c1214);
---h0:light-dark(#e1eae7,#0f2a28);--h1:light-dark(#a7e3d8,#134e48);--h2:light-dark(#4fc7b5,#1f7f73);--h3:light-dark(#0f9f8f,#2bb5a3);--h4:light-dark(#075e55,#99f0e2);
---on3:light-dark(#ffffff,#062421);--hf:'Unbounded',Manrope,system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--gut:max(5vw,16px)}
+--h0:light-dark(#ebeae6,#262b30);--h1:light-dark(#c9d3df,#34404f);--h2:light-dark(#8fa3bb,#4f6684);--h3:light-dark(#4f6684,#8fa3bb);--h4:light-dark(#26364d,#d0dae6);
+--on3:light-dark(#ffffff,#1a1d21);--hf:'Unbounded',Manrope,system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--gut:max(5vw,16px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
@@ -36,13 +36,13 @@ h1,h2,h3{font-family:var(--hf);font-weight:700;letter-spacing:-.02em;line-height
 h1{font-size:clamp(30px,4.4vw,50px)}h2{font-size:clamp(22px,2.4vw,30px)}h3{font-size:18px}
 a{color:var(--blueT)}button,select{font:inherit;color:inherit}
 code{font:.88em var(--mono);background:var(--zone);border:1px solid var(--line);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
-pre{background:#072b28;color:#dcf3ef;border-radius:12px;padding:14px 16px;font:14px/1.55 var(--mono);margin:0 0 14px;overflow-x:auto}
+pre{background:#16191d;color:#e6e9ee;border-radius:12px;padding:14px 16px;font:14px/1.55 var(--mono);margin:0 0 14px;overflow-x:auto}
 .mut{color:var(--mut)}.nw{white-space:nowrap}.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .band{padding:clamp(28px,4vw,56px) var(--gut)}.band.alt{background:var(--zone)}.wrap{max-width:1240px;margin:0 auto}
-.grid-bg{background-color:var(--navy);background-image:radial-gradient(ellipse 60% 70% at 85% 0%,rgba(20,184,166,.32),transparent 70%),linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:auto,56px 56px,56px 56px;color:#fff}
-.lead{font-size:18px;color:var(--mut);max-width:60ch;margin:14px 0 0}.grid-bg .lead{color:#b5d6d0}
-.pill-tag{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:7px 16px;border-radius:999px;border:1px solid rgba(94,234,212,.45);background:rgba(20,184,166,.14);color:#99f0e2;font-size:15px;font-weight:600}
-.pill-tag i{width:8px;height:8px;border-radius:50%;background:var(--hl);box-shadow:0 0 0 4px rgba(94,234,212,.2)}
+.grid-bg{background-color:var(--navy);background-image:radial-gradient(ellipse 60% 70% at 85% 0%,rgba(217,83,15,.32),transparent 70%),linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:auto,56px 56px,56px 56px;color:#fff}
+.lead{font-size:18px;color:var(--mut);max-width:60ch;margin:14px 0 0}.grid-bg .lead{color:#bfc5cd}
+.pill-tag{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:7px 16px;border-radius:999px;border:1px solid rgba(255,178,122,.45);background:rgba(217,83,15,.14);color:#ffc9a3;font-size:15px;font-weight:600}
+.pill-tag i{width:8px;height:8px;border-radius:50%;background:var(--hl);box-shadow:0 0 0 4px rgba(255,178,122,.2)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
 .btn:hover{border-color:var(--blueT)}.btn:disabled{opacity:.5;cursor:default}
 .btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}.btn.pri:hover{background:var(--blueH)}
@@ -53,10 +53,10 @@ pre{background:#072b28;color:#dcf3ef;border-radius:12px;padding:14px 16px;font:1
 /* yuqori panel */
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;padding:10px var(--gut);background:var(--navy);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
 .logo{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;font:700 16px/1.1 var(--hf);white-space:nowrap}
-.logo svg{width:38px;height:38px;flex:none}.logo small{display:block;font:500 12px var(--mono);color:#9cc5bf}
+.logo svg{width:38px;height:38px;flex:none}.logo small{display:block;font:500 12px var(--mono);color:#a9afb8}
 .top nav{display:flex;gap:2px;flex:1 1 auto;overflow-x:auto;scrollbar-width:none}
-.top nav a{flex:none;padding:9px 13px;border-radius:999px;text-decoration:none;color:#cde7e2;font-weight:600;font-size:15px;white-space:nowrap}
-.top nav a:hover{color:#fff;background:rgba(255,255,255,.06)}.top nav a.on{color:#fff;background:rgba(94,234,212,.18)}
+.top nav a{flex:none;padding:9px 13px;border-radius:999px;text-decoration:none;color:#d5d9df;font-weight:600;font-size:15px;white-space:nowrap}
+.top nav a:hover{color:#fff;background:rgba(255,255,255,.06)}.top nav a.on{color:#fff;background:rgba(255,178,122,.18)}
 .top nav a b{font:600 11px var(--mono);background:#e8590c;color:#fff;border-radius:999px;padding:1px 6px;margin-left:4px}
 .chips{display:flex;gap:8px}.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.08);font-size:14px;font-weight:700;white-space:nowrap}
 .chip.xp::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--yellow)}
@@ -64,18 +64,18 @@ pre{background:#072b28;color:#dcf3ef;border-radius:12px;padding:14px 16px;font:1
 .view{display:none}.view.on{display:block}
 /* bosh sahifa */
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:1240px;margin:0 auto}
-.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:30px}.facts div{font:600 14px Manrope,system-ui,sans-serif;color:#9cc5bf}.facts b{display:block;font:700 30px/1.1 var(--hf);color:#fff}
-.term{background:#072b28;border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 30px 60px rgba(3,10,30,.45);color:#dcf3ef;overflow:hidden}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:30px}.facts div{font:600 14px Manrope,system-ui,sans-serif;color:#a9afb8}.facts b{display:block;font:700 30px/1.1 var(--hf);color:#fff}
+.term{background:#16191d;border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 30px 60px rgba(3,10,30,.45);color:#e6e9ee;overflow:hidden}
 .term-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
 .term-bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.term-bar i:nth-child(2){background:#febc2e}.term-bar i:nth-child(3){background:#28c840}
-.term-bar span{margin-left:auto;font:500 13px var(--mono);color:#8fbdb6}
+.term-bar span{margin-left:auto;font:500 13px var(--mono);color:#9aa1ab}
 .term-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:20px;align-items:center}
 .gauge{width:100%;max-width:260px;margin:0 auto;display:block}
-.cmd{font:500 13px var(--mono);color:#8fbdb6;margin:0 0 10px}.cmd b{color:#7ee2a8;font-weight:500}
+.cmd{font:500 13px var(--mono);color:#9aa1ab;margin:0 0 10px}.cmd b{color:#7ee2a8;font-weight:500}
 .sheet{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
-.bb{aspect-ratio:1;border-radius:50%;border:2px solid #1f5a53;display:grid;place-items:center;font:500 10px var(--mono);color:#6c9c95}
+.bb{aspect-ratio:1;border-radius:50%;border:2px solid #3d444d;display:grid;place-items:center;font:500 10px var(--mono);color:#7b828c}
 .bb.ok{background:#3cc47c;border-color:#3cc47c;color:#06301a}.bb.no{background:#eb6263;border-color:#eb6263;color:#fff}
-.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin-top:10px}.term .lg{color:#9cc5bf}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin-top:10px}.term .lg{color:#a9afb8}
 .lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .demo{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border:1.5px dashed var(--blueT);border-radius:14px;padding:10px 16px;margin-bottom:22px;font-size:15px}
 /* kartalar va grafiklar */
@@ -113,7 +113,7 @@ pre{background:#072b28;color:#dcf3ef;border-radius:12px;padding:14px 16px;font:1
 .opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .k{background:var(--okf);border-color:var(--okf);color:#fff}
 .opt.no{border-color:var(--bad);background:var(--badbg)}.opt.no .k{background:var(--badf);border-color:var(--badf);color:#fff}
 .expl{margin-top:14px;padding:12px 16px;border-radius:12px;background:var(--zone);border-left:4px solid var(--blue);font-size:16px}
-.tag{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:999px;background:var(--yellow);color:#0f2422;font-size:12px;font-weight:700;white-space:nowrap}
+.tag{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:999px;background:var(--yellow);color:#1a1d21;font-size:12px;font-weight:700;white-space:nowrap}
 .trail{display:flex;flex-wrap:wrap;gap:4px;margin-top:16px}.trail i{width:12px;height:12px;border-radius:50%;background:var(--h0)}.trail i.ok{background:var(--okf)}.trail i.no{background:var(--badf)}
 .timer{font:700 26px var(--mono);font-variant-numeric:tabular-nums}.timer.low{color:var(--bad)}
 .qnav{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:18px}
@@ -143,7 +143,7 @@ details.ans{border-top:1px solid var(--line);margin-top:8px}details.chk ol{paddi
 .gantt{display:grid;grid-template-columns:minmax(0,15em) repeat(12,minmax(0,1fr));gap:6px 4px;align-items:center;font-size:14px}
 .gantt .wk{font:500 12px var(--mono);color:var(--mut);text-align:center}
 .gantt .bar{height:30px;border-radius:8px;background:var(--h3);color:#fff;font:600 12px Manrope,system-ui,sans-serif;display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}
-.gantt .bar.p{background:var(--h2);color:#0f2422}.gantt .bar.x{background:var(--yellow);color:#0f2422}
+.gantt .bar.p{background:var(--h2);color:#1a1d21}.gantt .bar.x{background:var(--yellow);color:#1a1d21}
 .route{position:relative}.route svg .st{cursor:pointer}.route svg .st:hover circle.o{stroke-width:5}
 .route-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:8px}
 .fig.tall{min-height:400px}.fig.clock{min-height:340px}
@@ -151,9 +151,9 @@ details.ans{border-top:1px solid var(--line);margin-top:8px}details.chk ol{paddi
 .pop{transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}@keyframes pop{from{transform:scale(0)}}
 .page-h{padding-block:clamp(28px,4vw,48px)}
 .foot{padding:28px var(--gut)}.foot-in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
-.foot p{margin:0;color:#9cc5bf;font-size:14px}
+.foot p{margin:0;color:#a9afb8;font-size:14px}
 .dev{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 16px 6px 6px}
-.dev i{width:34px;height:34px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font:600 12px var(--mono);font-style:normal}.dev small{display:block;font-size:11px;color:#9cc5bf}
+.dev i{width:34px;height:34px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font:600 12px var(--mono);font-style:normal}.dev small{display:block;font-size:11px;color:#a9afb8}
 @media(max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.recs{grid-template-columns:minmax(0,1fr)}.chips .chip.xp{display:none}}
 @media(max-width:860px){.hero,.g2,.g2.eq,.two{grid-template-columns:minmax(0,1fr)}.top{flex-wrap:wrap}.top nav{order:3;flex-basis:100%}.gantt{grid-template-columns:minmax(0,8em) repeat(12,minmax(0,1fr))}.gantt .bar{font-size:0;padding:0}}
 @media(max-width:600px){.term-in{grid-template-columns:minmax(0,1fr)}.qtext{font-size:17px}table{font-size:13px}.hb{grid-template-columns:minmax(0,8em) minmax(0,1fr) 4em;font-size:13px}.kpis{gap:10px}.chips{display:none}.facts{gap:18px}}
@@ -162,7 +162,7 @@ details.ans{border-top:1px solid var(--line);margin-top:8px}details.chk ol{paddi
 </head>
 <body>
 <header class="top">
-  <a class="logo" href="#bosh"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0b7a6e"/><path d="M8.5 16.5l5 5 10-11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="7" r="3.2" fill="#ffc83d"/></svg><span>Attestatsiya<b style="color:var(--yellow)">PRO</b><small>informatika · 100 ball</small></span></a>
+  <a class="logo" href="#bosh"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c84b0c"/><path d="M8.5 16.5l5 5 10-11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="7" r="3.2" fill="#ffd166"/></svg><span>Attestatsiya<b style="color:var(--yellow)">PRO</b><small>informatika · 100 ball</small></span></a>
   <nav id="nav" aria-label="Asosiy menyu">
     <a href="#bosh">Bosh sahifa</a><a href="#darslar">Darslar</a><a href="#mashq">Mashq</a><a href="#sinov">Sinov testi</a><a href="#tahlil">Tahlil</a><a href="#xatolar">Xatolar<b id="errN" hidden></b></a><a href="#konspekt">Konspekt</a><a href="#reja">Reja</a>
   </nav>
@@ -185,14 +185,14 @@ details.ans{border-top:1px solid var(--line);margin-top:8px}details.chk ol{paddi
       <div class="term-in">
         <div><p class="cmd">$ <b>prognoz</b> --ball</p><svg class="gauge" id="gauge" viewBox="0 0 240 170" role="img" aria-label="Taxminiy ball"></svg></div>
         <div><p class="cmd">$ <b>varaqa</b> --oxirgi-sinov</p><div class="sheet" id="sheet"></div>
-          <div class="lg"><span><i style="background:#3cc47c"></i>To'g'ri</span><span><i style="background:#eb6263"></i>Xato</span><span><i style="border:2px solid #1f5a53"></i>Bo'sh</span></div>
+          <div class="lg"><span><i style="background:#3cc47c"></i>To'g'ri</span><span><i style="background:#eb6263"></i>Xato</span><span><i style="border:2px solid #3d444d"></i>Bo'sh</span></div>
           <p class="cmd" id="sheetL" style="margin-top:10px"></p></div>
       </div>
     </div>
   </div></div>
   <div class="band alt route"><div class="wrap">
     <div class="route-h"><div><h2>100 ballgacha yo'l</h2><p class="mut" style="margin:6px 0 0;max-width:60ch">Har bir bekat — bitta mavzu, darslar tartibida. Halqa qancha to'lsa, mavzu shuncha o'zlashtirilgan; 86% dan oshgan bekatlargacha yo'l oltin rangda yonadi. Bekatni bosing — dars ochiladi.</p></div>
-      <div class="lg" style="margin:0"><span><i style="background:var(--yellow)"></i>86% va undan yuqori</span><span><i style="background:var(--h3)"></i>Jarayonda</span><span><i style="background:var(--card);border:2px solid var(--mut)"></i>Boshlanmagan</span></div></div>
+      <div class="lg" style="margin:0"><span><i style="background:var(--yellow)"></i>86% va undan yuqori</span><span><i style="background:var(--blue)"></i>Jarayonda</span><span><i style="background:var(--card);border:2px solid var(--mut)"></i>Boshlanmagan</span></div></div>
     <div class="fig" id="fPath"></div>
   </div></div>
   <div class="band"><div class="wrap">
@@ -336,8 +336,8 @@ details.ans{border-top:1px solid var(--line);margin-top:8px}details.chk ol{paddi
 </main>
 
 <footer class="foot grid-bg"><div class="foot-in">
-  <a class="logo" href="#bosh"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0b7a6e"/><path d="M8.5 16.5l5 5 10-11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="7" r="3.2" fill="#ffc83d"/></svg><span>Attestatsiya<b style="color:var(--yellow)">PRO</b><small>informatika o'qituvchilari uchun</small></span></a>
-  <p>© 2026 AttestatsiyaPRO. Natijalaringiz faqat shu brauzerda saqlanadi. · <a href="/" style="color:#cde7e2">xojimurodbektemirov.uz</a></p>
+  <a class="logo" href="#bosh"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c84b0c"/><path d="M8.5 16.5l5 5 10-11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="7" r="3.2" fill="#ffd166"/></svg><span>Attestatsiya<b style="color:var(--yellow)">PRO</b><small>informatika o'qituvchilari uchun</small></span></a>
+  <p>© 2026 AttestatsiyaPRO. Natijalaringiz faqat shu brauzerda saqlanadi. · <a href="/" style="color:#d5d9df">xojimurodbektemirov.uz</a></p>
   <a class="dev" href="https://xojimurodbektemirov.uz/" target="_blank" rel="noopener"><i>&lt;/&gt;</i><span><small>Developed by</small><b>Master Xojimurod</b></span></a>
 </div></footer>
 
