@@ -290,7 +290,7 @@ textarea.field{height:auto;min-height:240px;padding:14px 16px;line-height:1.6;re
 .creds b{font:700 22px/1.2 ui-monospace,Consolas,monospace;word-break:break-all}
 
 /* jadval */
-.table-wrap{overflow-x:auto}
+.table-wrap{overflow-x:auto;position:relative}
 .table{width:100%;border-collapse:collapse;font-size:15px}
 .table th,.table td{text-align:left;padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
 .table th{color:var(--ink-2);font-weight:700;font-size:13px}
@@ -400,6 +400,6 @@ textarea.field{height:auto;min-height:240px;padding:14px 16px;line-height:1.6;re
 .stat-light span{color:var(--ink-2)}
 @media (max-width:640px){.timeline li{grid-template-columns:1fr;gap:2px}}
 @media (max-width:640px){
-  .admin-bar .tabs,#role-filter{width:100%;overflow:visible}
+  .admin-bar .tabs,#role-filter{width:100%;flex:1 1 100%;overflow:visible}
   .admin-bar .tabs button,#role-filter button{flex:1;padding:10px 6px;font-size:13px;white-space:normal;line-height:1.2}
 }
