@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "zis-site/zis-english/index.html"
+        ],
+        "createdAt": "2026-12-09T16:23:39.812Z",
+        "reason": "agent decision: L62 is the aria-hidden decorative 'B2' watermark (.track-big, intentional opacity) inside the CEFR card, not readable text"
+      }
+    ]
+  }
+}

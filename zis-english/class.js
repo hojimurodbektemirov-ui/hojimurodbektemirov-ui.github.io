@@ -62,7 +62,7 @@
     Z.tabs(body);
     const save = (ok) => { const p = progress(), k = grade + '-' + i; p[k] = Math.max(p[k] || 0, ok); Z.store.set(KEY, p); render(); };
     Z.quiz(body.querySelector('[data-panel="l"]'), Z.shuffle(t.words).map((w) => { const o = opts4(w.e, allE); return { q: 'Qaysi so‘zni eshitdingiz?', say: w.e, o, a: o.indexOf(w.e) }; }));
-    Z.quiz(body.querySelector('[data-panel="t"]'), Z.shuffle(t.words).map((w) => { const o = opts4(w.t, allT); return { q: `“${w.e}” so‘zining tarjimasi`, o, a: o.indexOf(w.t) }; }), (ok) => { save(ok); Z.toast(`Natija saqlandi: ${ok}/6`); });
+    Z.quiz(body.querySelector('[data-panel="t"]'), Z.shuffle(t.words).map((w) => { const o = opts4(w.t, allT); return { q: `“${w.e}” so‘zining tarjimasi`, o, a: o.indexOf(w.t) }; }), (ok, n) => { save(ok); Z.log('result', 'English Class', `${grade}-sinf · ${t.en}`, `${ok}/${n}`); Z.toast(`Natija saqlandi: ${ok}/${n}`); });
   }
 
   function gradeTest() {
@@ -70,7 +70,7 @@
     const allT = all.map((w) => w.t);
     const qs = Z.shuffle(all).slice(0, 10).map((w) => { const o = opts4(w.t, allT); return { q: `“${w.e}” so‘zining tarjimasi`, o, a: o.indexOf(w.t) }; });
     const body = Z.modal(grade + '-sinf testi', '<p class="muted">10 ta savol — sinfning barcha mavzularidan.</p>', true);
-    Z.quiz(body, qs, (ok, n) => Z.toast(`Sinf testi: ${ok}/${n}`));
+    Z.quiz(body, qs, (ok, n) => { Z.log('result', 'English Class', `${grade}-sinf testi`, `${ok}/${n}`); Z.toast(`Sinf testi: ${ok}/${n}`); });
   }
 
   document.addEventListener('click', (e) => { const u = e.target.closest('[data-unit]'); if (u) lesson(+u.dataset.unit); });

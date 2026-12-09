@@ -371,3 +371,31 @@ textarea.field{height:auto;min-height:240px;padding:14px 16px;line-height:1.6;re
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:20px 20px 20px 6px;font-weight:700;z-index:100;transition:transform .3s var(--ease);max-width:calc(100vw - 32px)}
 .toast.show{transform:translate(-50%,0)}
 .rec{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+
+/* boshqaruv paneli */
+.admin-bar{margin-bottom:18px}
+.field-sm{height:42px;font-size:15px;padding:0 12px;width:auto}
+.row-end{justify-content:flex-end;gap:6px}
+.chip-bad{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+.chip-warn{background:#FFF3D1;color:#7A5200;border-color:transparent}
+.chip-role-admin{background:var(--ink);color:var(--lime);border-color:transparent}
+.chip-role-teacher{background:var(--class-soft);color:#3A22C2;border-color:transparent}
+.chip-role-student{background:var(--paper)}
+.check-block{display:flex;margin:6px 0}
+.table-click tbody tr{cursor:pointer}
+.table-click tbody tr:focus-visible{outline:3px solid var(--class);outline-offset:-3px}
+.meter{display:inline-block;width:70px;height:8px;border-radius:999px;background:var(--paper);overflow:hidden;vertical-align:middle;margin-right:8px}
+.meter i{display:block;height:100%;background:var(--cefr);border-radius:999px}
+.bars{display:flex;align-items:flex-end;gap:4px;height:180px;padding-top:8px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%;min-width:0}
+.bar-col i{display:block;width:100%;max-width:28px;min-height:2px;background:var(--class);border-radius:6px 6px 2px 2px}
+.bar-col .small{font-size:11px;white-space:nowrap}
+.timeline{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.timeline li{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:10px 0 10px 16px;border-bottom:1px solid var(--line);position:relative}
+.timeline li::before{content:"";position:absolute;left:0;top:17px;width:8px;height:8px;border-radius:3px;background:var(--ink-3)}
+.timeline .tl-login::before{background:var(--class)}
+.timeline .tl-result::before{background:var(--cefr)}
+.stat-light{background:var(--paper);border-color:var(--line)}
+.stat-light b{color:var(--ink)}
+.stat-light span{color:var(--ink-2)}
+@media (max-width:640px){.timeline li{grid-template-columns:1fr;gap:2px}}

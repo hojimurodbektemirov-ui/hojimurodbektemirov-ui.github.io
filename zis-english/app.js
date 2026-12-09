@@ -13,40 +13,64 @@ const Z = (() => {
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const date = (t) => { const d = new Date(t); return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${d.getFullYear()}`; };
 
-  // ---------- hisob: login va parolni admin beradi (accounts.json) ----------
-  // shortcut: tekshiruv brauzerda, accounts.json da faqat PBKDF2 xeshlar turadi (server yo'q). Haqiqiy server himoyasi kerak bo'lsa backendga o'tkazing.
-  const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
-  async function hash(pw, salt) {
-    const enc = new TextEncoder();
-    const key = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']);
-    return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode(salt), iterations: 120000, hash: 'SHA-256' }, key, 256));
-  }
-  async function accounts() {
-    let r;
-    try { r = await fetch('accounts.json', { cache: 'no-store' }); } catch { throw new Error('Serverga ulanib bo‘lmadi. Internetni tekshiring.'); }
-    if (!r.ok) throw new Error('Hisoblar ro‘yxati topilmadi. IT bo‘limiga murojaat qiling.');
-    const j = await r.json();
-    return Array.isArray(j.users) ? j.users : [];
-  }
+  // ---------- hisob: Supabase (login va parolni admin/ustoz beradi) ----------
+  // Ochiq kalit (anon/publishable) — brauzer uchun mo'ljallangan; himoya Supabase RLS va SQL funksiyalarida (supabase.sql).
+  const SB = { url: 'https://gugsyghrxkgflirtbhrb.supabase.co', key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd1Z3N5Z2hyeGtnZmxpcnRiaHJiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4Mjc2MTgsImV4cCI6MjExMjQwMzYxOH0._tU40UvSYAmUqXAOMas8-t4q3yI6niW87T5DxuzSzug' };
+  const LOGIN_RE = /^[a-z0-9._-]{3,32}$/;
+  const SEC = { 'english-class.html': 'English Class', 'cefr.html': 'CEFR', 'ielts.html': 'IELTS' };
   const today = () => new Date().toISOString().slice(0, 10);
   const expired = (a) => !!a.until && a.until < today();
-  const LOGIN_RE = /^[a-z0-9._-]{3,32}$/;
+  const ERR = { 'Invalid login credentials': 'Login yoki parol noto‘g‘ri.' };
+  async function token() {
+    const t = store.get('zis.auth', null);
+    if (!t) return null;
+    if (t.expires_at * 1000 - 60000 > Date.now()) return t.access_token;
+    try { saveAuth(await api('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: JSON.stringify({ refresh_token: t.refresh_token }) }, false)); }
+    catch (e) { if (e.status) { store.del('zis.auth'); return null; } throw e; } // internet yo'q bo'lsa sessiya saqlanadi
+    return store.get('zis.auth').access_token;
+  }
+  const saveAuth = (j) => store.set('zis.auth', { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || Math.floor(Date.now() / 1000) + j.expires_in });
+  async function api(path, opt = {}, auth = true) {
+    if (!SB.url) throw new Error('Platforma hali sozlanmagan. IT bo‘limiga murojaat qiling.');
+    const h = { apikey: SB.key, 'Content-Type': 'application/json', ...(opt.headers || {}) };
+    const t = auth ? await token() : null;
+    h.Authorization = 'Bearer ' + (t || SB.key);
+    let r;
+    try { r = await fetch(SB.url + path, { ...opt, headers: h }); } catch { throw new Error('Serverga ulanib bo‘lmadi. Internetni tekshiring.'); }
+    const txt = await r.text();
+    let j = null; try { j = txt ? JSON.parse(txt) : null; } catch { /* bo'sh javob */ }
+    if (!r.ok) { const m = j?.message || j?.msg || j?.error_description || 'Xatolik yuz berdi.'; throw Object.assign(new Error(ERR[m] || m), { status: r.status }); }
+    return j;
+  }
+  const rpc = (fn, args) => api('/rest/v1/rpc/' + fn, { method: 'POST', body: JSON.stringify(args || {}) });
+  const profile = async (id) => (await api(`/rest/v1/profiles?id=eq.${id}&select=id,login,name,role,access,until,perms`))[0] || null;
+  const sess = (p) => ({ id: p.id, login: p.login, name: p.name, role: p.role, access: p.access || [], until: p.until || '', perms: p.perms || {} });
   async function login(lg, pw) {
     lg = String(lg || '').trim().toLowerCase();
     if (!lg || !pw) throw new Error('Login va parolni kiriting.');
-    const a = (await accounts()).find((x) => x.login === lg);
-    if (!a || (await hash(pw, a.salt)) !== a.hash) throw new Error('Login yoki parol noto‘g‘ri.');
-    if (expired(a)) throw new Error('Hisobingiz muddati tugagan. IT bo‘limiga murojaat qiling.');
-    store.set('zis.session', { login: a.login, name: a.name, access: a.access || [], until: a.until || '' });
+    if (!LOGIN_RE.test(lg)) throw new Error('Login yoki parol noto‘g‘ri.');
+    let j;
+    try { j = await api('/auth/v1/token?grant_type=password', { method: 'POST', body: JSON.stringify({ email: lg + '@zis.local', password: pw }) }, false); }
+    catch (e) { throw e.status === 400 ? new Error('Login yoki parol noto‘g‘ri.') : e; }
+    saveAuth(j);
+    const p = await profile(j.user.id);
+    if (!p) { store.del('zis.auth'); throw new Error('Hisob topilmadi. IT bo‘limiga murojaat qiling.'); }
+    if (expired(p)) { store.del('zis.auth'); throw new Error('Hisobingiz muddati tugagan. IT bo‘limiga murojaat qiling.'); }
+    store.set('zis.session', sess(p));
+    await log('login');
   }
-  function logout() { store.del('zis.session'); location.href = 'index.html'; }
+  function logout() {
+    api('/auth/v1/logout', { method: 'POST' }).catch(() => {});
+    store.del('zis.session'); store.del('zis.auth');
+    setTimeout(() => { location.href = 'index.html'; }, 150);
+  }
   function me() {
     const s = store.get('zis.session', null);
     if (!s || !s.login) return null;
     const d = store.get('zis.data.' + s.login, {});
     return { ...s, results: d.results || [], prefs: d.prefs || {} };
   }
-  // natijalar va sozlamalar shu qurilmada, foydalanuvchi logini bo'yicha saqlanadi
+  // natijalar keshi shu qurilmada; asl nusxasi serverdagi activity jadvalida
   function update(fn) {
     const s = store.get('zis.session', null);
     if (!s) return null;
@@ -54,20 +78,34 @@ const Z = (() => {
     d.results = d.results || []; d.prefs = d.prefs || {};
     fn(d); store.set(k, d); return d;
   }
-  const hasSub = (u, k) => !!(u && (u.access || []).includes(k) && !expired(u));
-  // admin hisobni o'chirsa yoki ruxsatni o'zgartirsa — sessiya shu yerda yangilanadi
+  // faollik jurnali: kirish, ochilgan dars, natija (admin va ustoz statistikasi uchun)
+  function log(kind, section = SEC[PAGE] || '', title = '', score = '') {
+    const s = store.get('zis.session', null);
+    if (!s?.id) return Promise.resolve();
+    const body = { user_id: s.id, kind, section: String(section).slice(0, 40), title: String(title).slice(0, 160), score: String(score).slice(0, 80) };
+    return api('/rest/v1/activity', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(body) }).catch(() => {});
+  }
+  const staff = (u) => !!u && (u.role === 'admin' || u.role === 'teacher');
+  const hasSub = (u, k) => !!(u && !expired(u) && (staff(u) || (u.access || []).includes(k)));
+  const tables = new Set();
+  // admin hisobni o'chirsa yoki ruxsatni o'zgartirsa — sessiya shu yerda yangilanadi; natijalar serverdan olinadi
   async function refresh() {
     const s = store.get('zis.session', null);
     if (!s) return;
-    let list;
-    try { list = await accounts(); } catch { return; } // internet yo'q: sessiya saqlanadi
-    const a = list.find((x) => x.login === s.login);
-    if (!a || expired(a)) { store.del('zis.session'); location.replace('login.html?ended=1'); return; }
-    const n = { login: a.login, name: a.name, access: a.access || [], until: a.until || '' };
+    let p, r;
+    try {
+      p = await profile(s.id);
+      if (p) r = await api(`/rest/v1/activity?user_id=eq.${s.id}&kind=eq.result&select=section,title,score,created_at&order=created_at.desc&limit=80`);
+    } catch (e) { if (e.status !== 401) return; p = null; } // internet yo'q: sessiya saqlanadi
+    if (!p || expired(p)) { store.del('zis.session'); store.del('zis.auth'); location.replace('login.html?ended=1'); return; }
+    update((d) => { d.results = r.map((x) => ({ section: x.section, title: x.title, score: x.score, at: Date.parse(x.created_at) })); });
+    tables.forEach((el) => el.isConnected && resultsTable(el, el._sec));
+    const n = sess(p);
     if (JSON.stringify(n) !== JSON.stringify(s)) { store.set('zis.session', n); location.reload(); }
   }
-  const addResult = (section, title, score) => update((d) => { d.results.unshift({ section, title, score, at: Date.now() }); d.results = d.results.slice(0, 80); });
+  const addResult = (section, title, score) => { update((d) => { d.results.unshift({ section, title, score, at: Date.now() }); d.results = d.results.slice(0, 80); }); log('result', section, title, score); };
   function resultsTable(el, section) {
+    el._sec = section; tables.add(el);
     const r = (me()?.results || []).filter((x) => !section || x.section === section);
     el.innerHTML = r.length
       ? `<div class="table-wrap"><table class="table"><thead><tr><th>Sana</th>${section ? '' : '<th>Bo‘lim</th>'}<th>Mashq</th><th>Natija</th></tr></thead><tbody>${r.map((x) => `<tr><td>${date(x.at)}</td>${section ? '' : `<td>${esc(x.section)}</td>`}<td>${esc(x.title)}</td><td><b>${esc(x.score)}</b></td></tr>`).join('')}</tbody></table></div>`
@@ -75,11 +113,12 @@ const Z = (() => {
   }
   const pref = (k, v) => v === undefined ? (me()?.prefs?.[k]) : update((d) => { d.prefs[k] = v; });
 
-  // Himoyalangan sahifa: login (va bo'lim ruxsati) bo'lmasa yo'naltiradi
-  function guard(k) {
+  // Himoyalangan sahifa: login (va bo'lim ruxsati yoki rol) bo'lmasa yo'naltiradi
+  function guard(k, roles) {
     const u = me();
-    if (!u) { location.replace('login.html?next=' + encodeURIComponent(PAGE)); return null; }
+    if (!u || !store.get('zis.auth', null)) { store.del('zis.session'); location.replace('login.html?next=' + encodeURIComponent(PAGE)); return null; }
     if (k && !hasSub(u, k)) { location.replace('dashboard.html?need=' + k); return null; }
+    if (roles && !roles.includes(u.role)) { location.replace('dashboard.html'); return null; }
     document.documentElement.classList.remove('locked');
     refresh();
     return u;
@@ -99,7 +138,7 @@ const Z = (() => {
         <button class="btn btn-sm btn-line-w menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menyu</button>
         <nav class="nav" id="nav" aria-label="Asosiy menyu">${link('index.html', 'Bosh sahifa')}${link('english-class.html', 'English Class')}${link('cefr.html', 'CEFR', hasSub(u, 'cefr') ? '' : LOCK)}${link('ielts.html', 'IELTS', hasSub(u, 'ielts') ? '' : LOCK)}</nav>
         <div class="hdr-actions">${u
-          ? `<a class="btn btn-sm btn-line-w" href="dashboard.html"><span class="avatar">${esc(initials(u.name))}</span>Kabinet</a><button class="btn btn-sm btn-lime" type="button" data-logout>Chiqish</button>`
+          ? `${staff(u) ? '<a class="btn btn-sm btn-line-w" href="admin.html">Boshqaruv</a>' : ''}<a class="btn btn-sm btn-line-w" href="dashboard.html"><span class="avatar">${esc(initials(u.name))}</span>Kabinet</a><button class="btn btn-sm btn-lime" type="button" data-logout>Chiqish</button>`
           : '<a class="btn btn-sm btn-lime" href="login.html">Kirish</a>'}</div>
       </div>`;
       const mb = $('.menu-btn', h);
@@ -138,6 +177,7 @@ const Z = (() => {
     if (typeof html === 'string') bd.innerHTML = html; else if (html) bd.append(html);
     $('[data-close]', d).addEventListener('click', () => d.close());
     if (!d.open) d.showModal();
+    if (SEC[PAGE]) log('view', SEC[PAGE], title);
     return bd;
   }
   const closeModal = () => { const d = $('#zmodal'); if (d && d.open) d.close(); };
@@ -255,5 +295,6 @@ const Z = (() => {
   const words = (s) => (String(s).trim().match(/\S+/g) || []).length;
 
   chrome();
-  return { $, $$, esc, store, shuffle, date, hash, hex, LOGIN_RE, login, logout, me, hasSub, addResult, resultsTable, pref, guard, chrome, modal, closeModal, onClose, toast, speak, sayBtn, quiz, timer, recorder, tabs, band, halfRound, words, PAGE };
+  if (me() && SEC[PAGE]) log('view', SEC[PAGE], 'Sahifa ochildi');
+  return { $, $$, esc, store, shuffle, date, api, rpc, LOGIN_RE, login, logout, me, staff, hasSub, log, addResult, resultsTable, pref, guard, chrome, modal, closeModal, onClose, toast, speak, sayBtn, quiz, timer, recorder, tabs, band, halfRound, words, PAGE };
 })();
