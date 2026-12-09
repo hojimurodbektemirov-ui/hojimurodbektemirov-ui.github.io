@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZIS English — English Class</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F7FB}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+.g{transition:transform .2s ease, box-shadow .2s ease}
+.g:hover{transform:translateY(-3px);box-shadow:0 14px 30px -16px rgba(67,56,202,.5)}
+</style>
+<style>
+@media (max-width: 700px){
+  h1{font-size:40px !important}
+  section{padding:24px !important}
+  .big{min-height:380px !important}
+  .big div[style*="128px"], .big span[style*="128px"]{font-size:96px !important}
+}
+</style>
+<script src="dc-lite.js"></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 100vh; background: #F6F7FB; font-family: Inter, system-ui, sans-serif; color: #0B1020">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E4E7EF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px">
+<span style="width: 38px; height: 38px; border-radius: 11px; background: #0B1020; color: #D4FF3A; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">Z</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 21px; letter-spacing: -0.02em">ZIS English</span>
+</a>
+<nav style="display: flex; gap: 22px; font-size: 15px; font-weight: 500; color: #5B6478; flex-wrap: wrap">
+<a href="index.html">Bosh sahifa</a>
+<a href="english-class.html" style="color: #4338CA; font-weight: 700">English Class</a>
+<a href="cefr.html">CEFR</a>
+<a href="ielts.html">IELTS</a>
+</nav>
+</div>
+</header>
+
+<main style="max-width: 1240px; margin: 0 auto; padding: 32px 24px 64px; display: flex; flex-direction: column; gap: 32px">
+
+<a href="index.html" style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #5B6478; align-self: flex-start">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Bosh sahifa</a>
+
+<section style="background: #4338CA; color: #FFFFFF; border-radius: 28px; padding: 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 999 1 480px; min-width: 0">
+<p style="margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #C7CAF7">Bo‘lim 01</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 56px; line-height: 1; letter-spacing: -0.035em">English Class</h1>
+<p style="margin: 16px 0 0; max-width: 560px; font-size: 17px; line-height: 1.55; color: #DCDDFB">Maktab dasturiga mos ingliz tili: har bir sinf uchun darslar, grammatika, lug‘at, o‘qish, tinglash va testlar.</p>
+</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 112px; font-weight: 700; line-height: .85; letter-spacing: -0.06em; color: rgba(255,255,255,.18)">1–11</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 28px">
+<div>
+<h2 style="margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Boshlang‘ich sinflar</h2>
+<p style="margin: 0 0 14px; font-size: 14px; color: #5B6478">1–4-sinf · o‘yin, qo‘shiq va rasmlar orqali</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px">
+<sc-for list="{{primary}}" as="g" hint-placeholder-count="4">
+<button class="g" onClick="{{g.pick}}" style="{{g.style}}">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 54px; font-weight: 700; line-height: 1; letter-spacing: -0.04em">{{g.n}}</span>
+<span style="font-size: 15px; font-weight: 600">{{g.label}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+<div>
+<h2 style="margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 22px">O‘rta sinflar</h2>
+<p style="margin: 0 0 14px; font-size: 14px; color: #5B6478">5–9-sinf · grammatika asoslari va 4 ko‘nikma</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px">
+<sc-for list="{{middle}}" as="g" hint-placeholder-count="5">
+<button class="g" onClick="{{g.pick}}" style="{{g.style}}">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 54px; font-weight: 700; line-height: 1; letter-spacing: -0.04em">{{g.n}}</span>
+<span style="font-size: 15px; font-weight: 600">{{g.label}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+<div>
+<h2 style="margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Yuqori sinflar</h2>
+<p style="margin: 0 0 14px; font-size: 14px; color: #5B6478">10–11-sinf · CEFR B1–B2 va imtihonlarga tayyorlov</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px">
+<sc-for list="{{senior}}" as="g" hint-placeholder-count="2">
+<button class="g" onClick="{{g.pick}}" style="{{g.style}}">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 54px; font-weight: 700; line-height: 1; letter-spacing: -0.04em">{{g.n}}</span>
+<span style="font-size: 15px; font-weight: 600">{{g.label}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E4E7EF; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+<div>
+<p style="margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #4338CA">Tanlangan sinf</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; letter-spacing: -0.02em">{{title}}</h2>
+</div>
+<button style="height: 48px; padding: 0 22px; border-radius: 14px; border: 0; background: #4338CA; color: #FFFFFF; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer">Darsni boshlash</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+<div style="background: #EEF0FF; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 8px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4338CA" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="m10 9 5 3-5 3z"></path></svg><strong style="font-size: 15px">Video darslar</strong><span style="font-size: 13px; color: #5B6478">Har mavzu bo‘yicha</span></div>
+<div style="background: #EEF0FF; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 8px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4338CA" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"></path></svg><strong style="font-size: 15px">Grammatika</strong><span style="font-size: 13px; color: #5B6478">Qoida + mashq</span></div>
+<div style="background: #EEF0FF; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 8px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4338CA" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="13" height="15" rx="2"></rect><path d="M8 3h11a2 2 0 0 1 2 2v13"></path></svg><strong style="font-size: 15px">Lug‘at</strong><span style="font-size: 13px; color: #5B6478">Kartochkalar</span></div>
+<div style="background: #EEF0FF; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 8px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4338CA" stroke-width="2" aria-hidden="true"><path d="M3 5h7a3 3 0 0 1 2 1 3 3 0 0 1 2-1h7v14h-7a2 2 0 0 0-2 1 2 2 0 0 0-2-1H3z"></path></svg><strong style="font-size: 15px">Reading</strong><span style="font-size: 13px; color: #5B6478">Matn + savollar</span></div>
+<div style="background: #EEF0FF; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 8px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4338CA" stroke-width="2" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"></path><rect x="3" y="14" width="4" height="6" rx="1.5"></rect><rect x="17" y="14" width="4" height="6" rx="1.5"></rect></svg><strong style="font-size: 15px">Listening</strong><span style="font-size: 13px; color: #5B6478">Audio mashqlar</span></div>
+<div style="background: #EEF0FF; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 8px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4338CA" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3 8-8"></path><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"></path></svg><strong style="font-size: 15px">Testlar</strong><span style="font-size: 13px; color: #5B6478">Chorak va yillik</span></div>
+</div>
+<div style="border-top: 1px solid #E4E7EF; padding-top: 20px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; color: #5B6478">Mavzular (Unit) — keyingi bosqichda to‘ldiramiz</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px dashed #C9CEDB; border-radius: 14px"><span style="width: 32px; height: 32px; border-radius: 10px; background: #F1F3F8; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">1</span><span style="font-size: 14px; color: #5B6478">[Unit 1 nomi]</span></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px dashed #C9CEDB; border-radius: 14px"><span style="width: 32px; height: 32px; border-radius: 10px; background: #F1F3F8; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">2</span><span style="font-size: 14px; color: #5B6478">[Unit 2 nomi]</span></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px dashed #C9CEDB; border-radius: 14px"><span style="width: 32px; height: 32px; border-radius: 10px; background: #F1F3F8; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">3</span><span style="font-size: 14px; color: #5B6478">[Unit 3 nomi]</span></div>
+</div>
+</div>
+</section>
+
+</main>
+</div>
+</template>
+<script>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { picked: 5 }; }
+renderVals() {
+const picked = this.state.picked;
+const mk = (n) => {
+const on = n === picked;
+return {
+n: String(n),
+label: on ? 'Tanlangan' : 'sinf',
+pick: () => this.setState({ picked: n }),
+style: 'cursor: pointer; font: inherit; text-align: left; border-radius: 22px; padding: 20px; min-height: 132px; display: flex; flex-direction: column; justify-content: space-between; ' + (on ? 'background: #4338CA; color: #FFFFFF; border: 1px solid #4338CA;' : 'background: #FFFFFF; color: #0B1020; border: 1px solid #E4E7EF;')
+};
+};
+return {
+primary: [1, 2, 3, 4].map(mk),
+middle: [5, 6, 7, 8, 9].map(mk),
+senior: [10, 11].map(mk),
+title: picked + '-sinf ingliz tili'
+};
+}
+}
+window.__dcMount(Component);
+</script>
+</body>
+</html>
