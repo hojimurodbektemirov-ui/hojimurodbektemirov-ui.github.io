@@ -3,7 +3,7 @@
   const { $ } = Z;
   const params = new URLSearchParams(location.search);
   // faqat o'z sahifalarimizga qaytaramiz (open redirect bo'lmasin)
-  const SAFE = ['dashboard.html', 'cefr.html', 'ielts.html', 'english-class.html', 'index.html'];
+  const SAFE = ['dashboard.html', 'admin.html', 'cefr.html', 'ielts.html', 'english-class.html', 'index.html'];
   const next = SAFE.includes(params.get('next')) ? params.get('next') : 'dashboard.html';
   if (Z.me()) { location.replace(next); return; }
   $('#ended').hidden = !params.has('ended');
