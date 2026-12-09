@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>Kirish — ZIS English</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312142F'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-weight='800' font-size='34' text-anchor='middle' fill='%23D4FF3A'%3EZ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-page">
+<header id="hdr"></header>
+<main class="auth">
+  <section class="auth-side" aria-label="Platforma haqida">
+    <div class="bubbles bubbles-auth" aria-hidden="true">
+      <span class="bub b-violet">Welcome back!</span>
+      <span class="bub b-white me">Ready for IELTS 7.5</span>
+      <span class="bub b-teal">B2 → C1</span>
+    </div>
+    <h2 class="auth-title">Kabinetingizda IELTS va CEFR sizni kutmoqda</h2>
+    <ul>
+      <li><span><b>Login va parolni IT bo‘limi beradi.</b> Hisobingiz yo‘q bo‘lsa, o‘qituvchingiz yoki maktab IT bo‘limiga murojaat qiling.</span></li>
+      <li><span><b>Natijalar saqlanadi.</b> Har bir test va mock bali kabinetda ko‘rinadi.</span></li>
+      <li><span><b>English Class ochiq.</b> Maktab darslari uchun login shart emas — <a href="english-class.html">darslarga o‘tish</a>.</span></li>
+    </ul>
+  </section>
+  <section class="auth-main">
+    <form class="auth-box" id="f-login" novalidate>
+      <h1>Kirish</h1>
+      <p class="muted">IT bo‘limi bergan login va parolni kiriting.</p>
+      <p class="notice small" id="ended" hidden>Hisobingiz o‘zgartirilgan yoki muddati tugagan. Qayta kiring yoki IT bo‘limiga murojaat qiling.</p>
+      <label class="lbl">Login<input class="field" name="login" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+      <label class="lbl">Parol<span class="pw"><input class="field" type="password" name="pw" autocomplete="current-password" required><button type="button" data-eye>Ko‘rsatish</button></span></label>
+      <p class="err" role="alert"></p>
+      <button class="btn btn-primary btn-block btn-lg" type="submit">Kirish</button>
+    </form>
+  </section>
+</main>
+<footer id="ftr"></footer>
+<script src="app.js"></script>
+<script src="login.js"></script>
+</body>
+</html>

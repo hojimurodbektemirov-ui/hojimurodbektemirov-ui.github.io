@@ -1,158 +1,69 @@
 <!doctype html>
-<html lang="uz">
+<html lang="uz" class="locked">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZIS English — CEFR</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-body{margin:0;background:#F6F7FB}
-a{color:inherit;text-decoration:none}a:hover{color:inherit}
-.lv{transition:transform .2s ease}
-.lv:hover{transform:translateY(-3px)}
-</style>
-<style>
-@media (max-width: 700px){
-  h1{font-size:40px !important}
-  section{padding:24px !important}
-  .big{min-height:380px !important}
-  .big div[style*="128px"], .big span[style*="128px"]{font-size:96px !important}
-}
-</style>
-<script src="dc-lite.js"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>CEFR — ZIS English</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23161A3A'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-weight='800' font-size='34' text-anchor='middle' fill='%23D4FF3A'%3EZ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div id="dc-root"></div>
-<template id="dc-tpl">
+<header id="hdr"></header>
+<main>
+  <section class="banner bn-cefr">
+    <div class="wrap" data-mark="C1">
+      <div class="banner-main">
+        <a class="crumb" href="dashboard.html">Kabinet</a>
+        <h1>CEFR darajalari</h1>
+        <p class="lead">A1 dan C2 gacha olti bosqich. Avval daraja testini topshiring, keyin o‘z bosqichingiz bo‘yicha olti ko‘nikmani mashq qiling.</p>
+      </div>
+      <div class="banner-side glass stack" id="test">
+        <h2 class="h3">Daraja testi</h2>
+        <p id="last-level" style="color:rgba(255,255,255,.85)">15 ta savol, taxminan 10 daqiqa.</p>
+        <button class="btn btn-lime" type="button" id="placement">Testni boshlash</button>
+      </div>
+    </div>
+  </section>
 
-<div style="min-height: 100vh; background: #F6F7FB; font-family: Inter, system-ui, sans-serif; color: #0B1020">
+  <section class="wrap" style="padding-top:40px">
+    <div class="section-hd"><h2>Darajani tanlang</h2></div>
+    <div class="levels" id="levels" role="group" aria-label="CEFR darajasi"></div>
+  </section>
 
-<header style="background: #FFFFFF; border-bottom: 1px solid #E4E7EF">
-<div style="max-width: 1240px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap">
-<a href="index.html" style="display: flex; align-items: center; gap: 10px">
-<span style="width: 38px; height: 38px; border-radius: 11px; background: #0B1020; color: #D4FF3A; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">Z</span>
-<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 21px; letter-spacing: -0.02em">ZIS English</span>
-</a>
-<nav style="display: flex; gap: 22px; font-size: 15px; font-weight: 500; color: #5B6478; flex-wrap: wrap">
-<a href="index.html">Bosh sahifa</a>
-<a href="english-class.html">English Class</a>
-<a href="cefr.html" style="color: #0F766E; font-weight: 700">CEFR</a>
-<a href="ielts.html">IELTS</a>
-</nav>
-</div>
-</header>
+  <section class="wrap" style="padding-top:24px">
+    <div class="grid g2">
+      <article class="card stack">
+        <div class="row"><h2 id="cur-code"></h2><span class="chip" id="cur-name"></span></div>
+        <p id="cur-can" style="font-size:18px"></p>
+        <div class="row"><span class="chip" id="cur-hours"></span><span class="chip" id="cur-ielts"></span></div>
+        <h3 class="h4" style="margin-top:8px">Grammatika mavzulari</h3>
+        <ul id="cur-grammar" class="muted" style="margin:0;padding-left:20px"></ul>
+      </article>
+      <article class="card stack">
+        <h3>Daraja mashqlari</h3>
+        <div class="mods" id="mods"></div>
+      </article>
+    </div>
+  </section>
 
-<main style="max-width: 1240px; margin: 0 auto; padding: 32px 24px 64px; display: flex; flex-direction: column; gap: 32px">
+  <section class="wrap section">
+    <div class="cta-band">
+      <div><h2>Multilevel mock test</h2><p>20 ta savol, 25 daqiqa — barcha darajalardan aralash. Natijada taxminiy CEFR darajasi.</p></div>
+      <button class="btn btn-primary btn-lg" type="button" id="mock">Mock testni boshlash</button>
+    </div>
+  </section>
 
-<a href="index.html" style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #5B6478; align-self: flex-start">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Bosh sahifa</a>
-
-<section style="display: flex; flex-wrap: wrap; gap: 20px">
-<div style="flex: 999 1 560px; min-width: 0; background: #0F766E; color: #FFFFFF; border-radius: 28px; padding: 40px">
-<p style="margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #A7E3D9">Bo‘lim 02</p>
-<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 56px; line-height: 1; letter-spacing: -0.035em">CEFR darajalari</h1>
-<p style="margin: 16px 0 0; max-width: 560px; font-size: 17px; line-height: 1.55; color: #D3F0EB">Yevropa umumiy tillar standarti bo‘yicha A1 dan C2 gacha. Har bir daraja uchun alohida reja, ko‘nikma mashqlari va daraja testi.</p>
-</div>
-<div style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E7EF; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
-<span style="width: 48px; height: 48px; border-radius: 14px; background: #E6F6F3; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg></span>
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px">Daraja testi</h2>
-<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5B6478">Grammatika, lug‘at, reading va listening bo‘yicha qisqa test — natijada CEFR darajangiz.</p>
-<div style="flex: 1"></div>
-<button style="height: 48px; border-radius: 14px; border: 0; background: #0F766E; color: #FFFFFF; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer">Testni boshlash</button>
-</div>
-</section>
-
-<section style="display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; letter-spacing: -0.02em">Darajani tanlang</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px">
-<sc-for list="{{levels}}" as="l" hint-placeholder-count="6">
-<button class="lv" onClick="{{l.pick}}" style="{{l.style}}">
-<span style="display: flex; align-items: flex-end; gap: 4px; height: 36px">
-<span style="{{l.bar}}"></span>
-</span>
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; line-height: 1; letter-spacing: -0.03em">{{l.code}}</span>
-<span style="font-size: 14px; font-weight: 600">{{l.name}}</span>
-</button>
-</sc-for>
-</div>
-</section>
-
-<section style="background: #FFFFFF; border: 1px solid #E4E7EF; border-radius: 28px; padding: 32px; display: flex; flex-wrap: wrap; gap: 32px">
-<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; align-items: baseline; gap: 14px">
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 88px; font-weight: 700; line-height: .9; letter-spacing: -0.05em; color: #0F766E">{{cur.code}}</span>
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">{{cur.name}}</span>
-</div>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #333B4F">{{cur.can}}</p>
-<div style="display: flex; gap: 10px; flex-wrap: wrap">
-<span style="background: #E6F6F3; color: #0B5C55; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600">{{cur.hours}}</span>
-<span style="background: #F1F3F8; color: #333B4F; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600">{{cur.ielts}}</span>
-</div>
-</div>
-<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; color: #5B6478">Daraja rejasi</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px">
-<sc-for list="{{mods}}" as="m" hint-placeholder-count="6">
-<div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid #E4E7EF; border-radius: 16px">
-<span style="width: 36px; height: 36px; border-radius: 11px; background: #E6F6F3; color: #0F766E; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px">{{m.k}}</span>
-<span style="display: flex; flex-direction: column"><strong style="font-size: 15px">{{m.t}}</strong><span style="font-size: 13px; color: #5B6478">{{m.d}}</span></span>
-</div>
-</sc-for>
-</div>
-<button style="align-self: flex-start; margin-top: 6px; height: 48px; padding: 0 22px; border-radius: 14px; border: 0; background: #0B1020; color: #FFFFFF; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer">{{cur.cta}}</button>
-</div>
-</section>
-
-<section style="background: #E6F6F3; border-radius: 24px; padding: 28px 32px; display: flex; gap: 24px; align-items: center; flex-wrap: wrap">
-<div style="flex: 999 1 360px; min-width: 0">
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Multilevel (CEFR) mock testlar</h3>
-<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: #2F4F4B">Milliy sertifikat imtihoni formatidagi to‘liq mashq testlari: Listening, Reading, Writing, Speaking.</p>
-</div>
-<button style="height: 48px; padding: 0 22px; border-radius: 14px; border: 0; background: #0F766E; color: #FFFFFF; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer">Mock testlar</button>
-</section>
-
+  <section class="wrap section">
+    <div class="section-hd"><h2>CEFR natijalarim</h2></div>
+    <div class="card" id="results"></div>
+  </section>
 </main>
-</div>
-</template>
-<script>
-class Component extends DCLogic {
-constructor(p) { super(p); this.state = { picked: 'B1' }; }
-renderVals() {
-const L = [
-{ code: 'A1', name: 'Beginner', can: 'Oddiy ibora va savollarni tushunadi, o‘zini tanishtira oladi, kundalik eng oddiy mavzularda gaplasha oladi.', hours: '≈ 90–100 soat', ielts: 'IELTS ≈ 2.0–2.5' },
-{ code: 'A2', name: 'Elementary', can: 'Oila, xarid, ish kabi tanish mavzularda qisqa gaplar tuzadi, oddiy ma’lumot almasha oladi.', hours: '≈ 180–200 soat', ielts: 'IELTS ≈ 3.0–3.5' },
-{ code: 'B1', name: 'Intermediate', can: 'Tanish mavzulardagi asosiy fikrni tushunadi, sayohatdagi vaziyatlarda o‘zini erkin tutadi, fikrini sodda matnda yozadi.', hours: '≈ 350–400 soat', ielts: 'IELTS ≈ 4.0–5.0' },
-{ code: 'B2', name: 'Upper-Intermediate', can: 'Murakkab matnlarning asosiy g‘oyasini tushunadi, ona tili egalari bilan ravon muloqot qiladi, batafsil matn yozadi.', hours: '≈ 500–600 soat', ielts: 'IELTS ≈ 5.5–6.5' },
-{ code: 'C1', name: 'Advanced', can: 'Uzun va murakkab matnlarni, yashirin ma’nolarni tushunadi; o‘qish va ishda tilni erkin, aniq ishlatadi.', hours: '≈ 700–800 soat', ielts: 'IELTS ≈ 7.0–8.0' },
-{ code: 'C2', name: 'Proficiency', can: 'Eshitgan va o‘qiganini deyarli to‘liq tushunadi, nozik ma’no farqlarini ham aniq ifodalaydi.', hours: '≈ 1000–1200 soat', ielts: 'IELTS ≈ 8.5–9.0' }
-];
-const picked = this.state.picked;
-const levels = L.map((l, i) => {
-const on = l.code === picked;
-return {
-code: l.code, name: l.name,
-pick: () => this.setState({ picked: l.code }),
-bar: 'display: block; width: 100%; border-radius: 6px; height: ' + (10 + i * 5) + 'px; background: ' + (on ? '#FFFFFF' : '#0F766E') + '; opacity: ' + (on ? '1' : (0.3 + i * 0.12)),
-style: 'cursor: pointer; font: inherit; text-align: left; border-radius: 22px; padding: 18px; min-height: 156px; display: flex; flex-direction: column; gap: 10px; ' + (on ? 'background: #0F766E; color: #FFFFFF; border: 1px solid #0F766E;' : 'background: #FFFFFF; color: #0B1020; border: 1px solid #E4E7EF;')
-};
-});
-const cur = L.find((l) => l.code === picked);
-return {
-levels,
-cur: { ...cur, ielts: cur.ielts + ' (taxminiy)', hours: cur.hours + ' (jami, taxminiy)', cta: cur.code + ' kursini boshlash' },
-mods: [
-{ k: 'Gr', t: 'Grammatika', d: 'Mavzular + mashqlar' },
-{ k: 'Vo', t: 'Lug‘at', d: 'Daraja so‘zlari' },
-{ k: 'Re', t: 'Reading', d: 'Darajaga mos matnlar' },
-{ k: 'Li', t: 'Listening', d: 'Audio va savollar' },
-{ k: 'Wr', t: 'Writing', d: 'AI tekshiruv bilan' },
-{ k: 'Sp', t: 'Speaking', d: 'AI suhbatdosh' }
-]
-};
-}
-}
-window.__dcMount(Component);
-</script>
+<footer id="ftr"></footer>
+<script src="app.js"></script>
+<script src="cefr.js"></script>
 </body>
 </html>
