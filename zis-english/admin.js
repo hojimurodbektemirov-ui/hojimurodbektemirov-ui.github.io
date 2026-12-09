@@ -98,7 +98,7 @@
       const r = sa.filter((a) => a.section === k), res = r.filter((a) => a.kind === 'result'), av = avgPct(res);
       return [k, r.filter((a) => a.kind === 'view').length, res.length, av == null ? '—' : av + '%'];
     });
-    $('#by-section').innerHTML = `<table class="table"><thead><tr><th>Bo‘lim</th><th>Ko‘rishlar</th><th>Mashqlar</th><th>O‘rtacha</th></tr></thead><tbody>${secs.map((r) => `<tr>${r.map((c, i) => `<td>${i ? c : `<b>${c}</b>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    $("#by-section").innerHTML = `<div class="table-wrap"><table class="table"><thead><tr><th>Bo‘lim</th><th>Ko‘rishlar</th><th>Mashqlar</th><th>O‘rtacha</th></tr></thead><tbody>${secs.map((r) => `<tr>${r.map((c, i) => `<td>${i ? c : `<b>${c}</b>`}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
     const n = Math.min(+$('#period').value, 30), days = [];
     for (let i = n - 1; i >= 0; i--) { const d = new Date(Date.now() - i * DAY); days.push([d.toDateString(), `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}`]); }
