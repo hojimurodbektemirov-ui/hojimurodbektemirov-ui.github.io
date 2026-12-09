@@ -400,6 +400,6 @@ textarea.field{height:auto;min-height:240px;padding:14px 16px;line-height:1.6;re
 .stat-light span{color:var(--ink-2)}
 @media (max-width:640px){.timeline li{grid-template-columns:1fr;gap:2px}}
 @media (max-width:640px){
-  .admin-bar .tabs{width:100%;overflow:visible}
-  .admin-bar .tabs button{flex:1;padding:10px 6px;font-size:13px;white-space:normal;line-height:1.2}
+  .admin-bar .tabs,#role-filter{width:100%;overflow:visible}
+  .admin-bar .tabs button,#role-filter button{flex:1;padding:10px 6px;font-size:13px;white-space:normal;line-height:1.2}
 }
