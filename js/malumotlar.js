@@ -63,7 +63,7 @@ const MEN = {
   // rang1/rang2 = oyna ichidagi brend ranglari
   ishlar: [
     { nom: "Zafar International School", turi: "Maktab veb-sayti", tavsif: "Andijondagi xalqaro maktabning rasmiy sayti: 1–11-sinf, ikki tilli ta'lim, qabul va yangiliklar.",
-      url: "https://zafarschool.netlify.app/", logo: { rasm: "img/zis-logo.svg" }, rang1: "#0f4037", rang2: "#2db34a", fon: "#f1faf3",
+      url: "https://zafar-school.uz", logo: { rasm: "img/zis-logo.svg" }, rang1: "#0f4037", rang2: "#2db34a", fon: "#f1faf3",
       teglar: ["1–11-sinf", "Xalqaro dastur", "Moslashuvchan dizayn"] },
     { nom: "ZIS English", turi: "Ingliz tili platformasi", tavsif: "1–11-sinf darslari hamma uchun ochiq; CEFR va IELTS bo'limlari maktab bergan login bilan. O'qituvchilar uchun boshqaruv paneli.",
       url: "https://xojimurodbektemirov.uz/zis-english/", logo: { belgi: "Z", bg: "#12142F", fg: "#D4FF3A" }, rang1: "#12142F", rang2: "#7c5cff", fon: "#12142F", qora: true,
@@ -72,7 +72,7 @@ const MEN = {
       url: "https://xojimurodbektemirov.uz/attestatsiya/", logo: { belgi: "✓", bg: "#c84b0c", fg: "#ffffff" }, rang1: "#1f2328", rang2: "#c84b0c", fon: "#1f2328", qora: true,
       teglar: ["417 savol", "13 mavzu", "Oflayn ishlaydi"] },
     { nom: "ProStudent", turi: "Ta'lim platformasi", tavsif: "O'quvchilar uchun ta'lim platformasi.",
-      url: "", logo: { belgi: "PS", bg: "#0b5fff", fg: "#ffffff" }, rang1: "#0b2a6b", rang2: "#0b5fff", fon: "#eef4ff",
+      url: "https://prostudent.uz", logo: { belgi: "PS", bg: "#0b5fff", fg: "#ffffff" }, rang1: "#0b2a6b", rang2: "#0b5fff", fon: "#eef4ff",
       teglar: ["O'quvchilar uchun"] }
   ],
 
