@@ -7,9 +7,18 @@
 .preload{position:fixed;inset:0;z-index:200;background:var(--siyoh);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:calc(28px + env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));transition:transform .9s cubic-bezier(.76,0,.24,1)}
 .preload.go{transform:translateY(-101%)}
 .preload .pl-top{display:flex;justify-content:space-between;font:700 13px var(--f-mono);color:#b8b2e6;letter-spacing:.06em}
-.preload .pl-num{font:900 clamp(96px,22vw,300px)/.8 var(--f-display);letter-spacing:-.06em;font-variant-numeric:tabular-nums;background:linear-gradient(100deg,var(--pushti),var(--zafar),var(--yalpiz),var(--kok));-webkit-background-clip:text;background-clip:text;color:transparent}
-.preload .pl-bar{height:3px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden}
-.preload .pl-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pushti),var(--zafar),var(--yalpiz))}
+.preload .pl-top{position:relative;z-index:2}
+.intro{cursor:pointer;-webkit-tap-highlight-color:transparent;background:radial-gradient(120% 90% at 50% 45%,#241a5c 0%,var(--siyoh) 60%,#0c0724 100%)}
+.intro canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}
+.intro.ready canvas{opacity:1}
+.intro .in-bot{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;transition:opacity .5s}
+.intro.rev .in-bot{opacity:0}
+.intro .in-name{font:800 clamp(22px,3.4vw,44px)/1 var(--f-display);letter-spacing:-.03em;background:linear-gradient(100deg,var(--pushti),var(--zafar),var(--yalpiz));-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro .in-hint{font:700 12px var(--f-mono);color:#b8b2e6;letter-spacing:.08em;text-transform:uppercase;animation:inPulse 1.8s ease-in-out infinite}
+@keyframes inPulse{50%{opacity:.35}}
+.intro .in-skip{font:700 12px var(--f-mono);color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:9px 14px;cursor:pointer}
+.intro .in-skip:hover{background:rgba(255,255,255,.16)}
+@media (max-width:640px){.intro .in-bot{flex-wrap:wrap}.intro .in-hint{order:3;width:100%;text-align:center}}
 html.loading body{overflow:hidden}
 
 /* ---------- 2. Rasm ochilishi ---------- */

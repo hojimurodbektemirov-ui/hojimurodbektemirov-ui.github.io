@@ -1,23 +1,13 @@
 /* =====================================================================
    FX.JS — qo'shimcha vizual effektlar
-   preloader, sarlavha so'zlari, yorug'lik dog'i, menyu harflari,
+   sarlavha so'zlari, yorug'lik dog'i, menyu harflari,
    yozuvli kursor, lenta egilishi, ulkan footer, plyonka donadorligi
    ===================================================================== */
 (function(){
   const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine=matchMedia('(pointer:fine)').matches;
 
-  /* ---------- 1. Preloader (bir sessiyada bir marta) ---------- */
-  (function(){
-    const el=document.getElementById('preload');if(!el)return;
-    try{sessionStorage.setItem('xb_seen','1')}catch(_){}
-    const H=document.documentElement;
-    if(rm||!H.classList.contains('pl')){el.parentNode.removeChild(el);H.classList.remove('loading');return}
-    const num=el.querySelector('.pl-num'),bar=el.querySelector('.pl-bar i');let t0=null;const dur=1300;
-    const step=t=>{t0??=t;const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);num.textContent=String(Math.round(e*100)).padStart(2,'0');bar.style.width=e*100+'%';
-      if(p<1)requestAnimationFrame(step);else{el.classList.add('go');document.documentElement.classList.remove('loading');setTimeout(()=>el.parentNode&&el.parentNode.removeChild(el),1000)}};
-    requestAnimationFrame(step);
-  })();
+  /* ---------- 1. Kirish animatsiyasi: js/intro.js ---------- */
 
   /* ---------- 3. Sarlavha so'zlari ---------- */
   document.querySelectorAll('h2').forEach(h=>{
