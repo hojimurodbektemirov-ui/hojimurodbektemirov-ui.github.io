@@ -8,13 +8,13 @@
 .preload.go{transform:translateY(-101%)}
 .preload .pl-top{display:flex;justify-content:space-between;font:700 13px var(--f-mono);color:#b8b2e6;letter-spacing:.06em}
 .preload .pl-top{position:relative;z-index:3;color:#c9c3d8}
-.intro{cursor:pointer;-webkit-tap-highlight-color:transparent;overflow:hidden;background:radial-gradient(120% 75% at 50% 112%,#e6dfd2 0%,#a9a3b0 28%,#4a4762 55%,#1d1a33 80%,#120f24 100%)}
+.intro{cursor:pointer;-webkit-tap-highlight-color:transparent;overflow:hidden;background:#000}
 .intro .in-word{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(1.06);white-space:nowrap;font:900 clamp(44px,12.4vw,230px)/.82 var(--f-display);letter-spacing:-.04em;
   background:linear-gradient(180deg,#f3e6cf 0%,#cdb999 45%,rgba(205,185,153,0) 92%);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transition:opacity 1.2s .3s,transform 1.6s cubic-bezier(.2,.7,.2,1) .3s;pointer-events:none;user-select:none}
 .intro.ready .in-word{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .intro canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s}
 .intro.ready canvas{opacity:1}
-.intro::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(130% 100% at 50% 50%,transparent 55%,rgba(10,8,22,.55) 100%)}
+.intro::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(130% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.7) 100%)}
 .intro .in-bot{position:relative;z-index:3;display:flex;justify-content:center;align-items:center;transition:opacity .5s}
 .intro.rev .in-bot{opacity:0}
 .intro .in-rev{display:inline-flex;align-items:center;gap:10px;font:700 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(20,16,40,.55);border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:11px 20px;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s,background .2s}

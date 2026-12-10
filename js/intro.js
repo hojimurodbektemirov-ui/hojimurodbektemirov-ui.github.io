@@ -16,7 +16,9 @@
   const cv=el.querySelector('canvas'),ctx=cv.getContext('2d');
   const skip=el.querySelector('.in-skip');
   const fine=matchMedia('(pointer:fine)').matches;
-  const IW=600,IH=480;
+  const IW=600,IH=480,SW=Math.ceil(IW*1.09);
+  // yelkalar biroz kengroq (nuqtalarda ham, haqiqiy suratda ham bir xil)
+  const WX=y=>{const w=Math.max(0,Math.min(1,(y-IH*.36)/(IH*.14)));return 1+.08*w*w*(3-2*w)};
 
   let pts=[],soft=null,W=0,Hh=0,dpr=1,scale=1,cx=0,cy=0;
   // nuqta rangi: qorong'i joy — to'q qizil, yorug' joy — och to'q sariq
@@ -55,27 +57,32 @@
           const fade=Math.min(1,(IH-jy)/(IH*.28)); // pastga qarab eriydi
           const t=Math.min(1,l*.85+rim*.45);
           const ang=Math.random()*Math.PI*2,rad=500+Math.random()*700;
-          pts.push({fd:fade,x:jx-IW/2,y:jy-IH/2,z:z-60,lv:Math.round(t*(LV-1)),a:fade*(.3+t*.7),s:.75+t*1.5+rim*.4,
+          // asl rang: biroz yorqinroq, qorong'i joylar ham ko'rinsin
+          const lift=v=>Math.min(255,34+v*1.4+rim*40)>>4<<4;
+          const ck=(lift(d[k])<<16)|(lift(d[k+1])<<8)|lift(d[k+2]);
+          // yelkalar biroz kengroq
+          const wx=WX(jy);
+          pts.push({ck,fd:fade,x:(jx-IW/2)*wx,y:jy-IH/2,z:z-60,lv:Math.round(t*(LV-1)),a:fade*(.55+t*.45),s:1+t*1.1+rim*.3,
             sx:Math.cos(ang)*rad,sy:Math.sin(ang)*rad-200,sz:(Math.random()-.5)*800,dl:Math.random()*.4+(jy/IH)*.25,
             vx:(Math.random()-.5),vy:-.2-Math.random()*.8});
         }
       }
     }
-    pts.sort((a,b)=>a.lv-b.lv);
+    pts.sort((a,b)=>a.ck-b.ck);
   }
 
   // haqiqiy surat: pasti yumshoq eriydi
   function makeSoft(im){
-    soft=document.createElement('canvas');soft.width=IW;soft.height=IH;const s=soft.getContext('2d');
-    s.drawImage(im,0,0);s.globalCompositeOperation='destination-in';
+    soft=document.createElement('canvas');soft.width=SW;soft.height=IH;const s=soft.getContext('2d');
+    for(let y=0;y<IH;y++){const w=IW*WX(y);s.drawImage(im,0,y,IW,1,(SW-w)/2,y,w,1)}s.globalCompositeOperation='destination-in';
     const g=s.createLinearGradient(0,0,0,IH);g.addColorStop(0,'#000');g.addColorStop(.72,'#000');g.addColorStop(1,'rgba(0,0,0,0)');
-    s.fillStyle=g;s.fillRect(0,0,IW,IH);
+    s.fillStyle=g;s.fillRect(0,0,SW,IH);
   }
 
   function resize(){
     dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;Hh=innerHeight;
     cv.width=W*dpr;cv.height=Hh*dpr;
-    scale=Math.min(Hh*(W<700?.6:.78)/IH,W*(W<700?1.3:.98)/IW);cx=W/2;cy=Hh-IH/2*scale-(W<700?Hh*.1:0); // haykal pastga tiralgan
+    scale=Math.min(Hh*(W<700?.66:.85)/IH,W*(W<700?1.45:1.1)/IW);cx=W/2;cy=Hh-IH/2*scale-(W<700?Hh*.1:0); // haykal pastga tiralgan
   }
 
   let buf=null,bi=null,bk=null,bx=null,mx=0,my=0,ry=0,rx=0,t0=0,phase='in',pt0=0,done=false,auto=null;
@@ -110,7 +117,7 @@
       const k=Math.min(1,(rp-.25)/.6);
       ctx.globalAlpha=k;
       const sc=scale*(1.04-.04*ease(k));
-      ctx.drawImage(soft,cx-IW/2*sc,cy-IH/2*sc+(1-k)*10,IW*sc,IH*sc);
+      ctx.drawImage(soft,cx-SW/2*sc,cy-IH/2*sc+(1-k)*10,SW*sc,IH*sc);
       ctx.globalAlpha=1;
     }
     const persp=1100,n=pts.length;let cur=-1,m=0;
@@ -134,13 +141,13 @@
     const R=4,bw=Math.ceil(W/R),bh=Math.ceil(Hh/R);
     if(!bk){bk=document.createElement('canvas');bx=bk.getContext('2d')}
     if(bk.width!==bw||bk.height!==bh){bk.width=bw;bk.height=bh}
-    bx.clearRect(0,0,bw,bh);bx.fillStyle='#170e16';const bs=Math.max(1.2,1.25*scale);
+    bx.clearRect(0,0,bw,bh);bx.fillStyle='#050407';const bs=Math.max(1.2,1.25*scale);
     for(let i=0;i<m;i+=2){const j=i*4,q=pts[bi[i]],a=buf[j+3]/q.a*q.fd*q.fd;if(a<.05)continue;bx.globalAlpha=Math.min(1,a*1.2);bx.fillRect(buf[j]/R-bs/2,buf[j+1]/R-bs/2,bs,bs)}
     ctx.globalAlpha=.92;ctx.imageSmoothingEnabled=true;ctx.drawImage(bk,0,0,bw*R,bh*R);ctx.globalAlpha=1;
     // 2) yorug' nuqtalar
     for(let i=0;i<m;i++){
       const j=i*4,p=pts[bi[i]],s=buf[j+2];
-      if(p.lv!==cur){cur=p.lv;ctx.fillStyle=FILL[cur]}
+      if(p.ck!==cur){cur=p.ck;ctx.fillStyle='#'+(0x1000000+cur).toString(16).slice(1)}
       ctx.globalAlpha=buf[j+3];ctx.fillRect(buf[j]-s/2,buf[j+1]-s/2,s,s);
     }
     ctx.globalAlpha=1;
