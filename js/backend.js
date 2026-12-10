@@ -25,10 +25,38 @@
       <dl><div><dt>ID</dt><dd>${esc(t.id)}</dd></div><div><dt>Nik</dt><dd>${esc(t.nik)}</dd></div></dl>
       <div class="rd-btns"><button type="button" data-copy="${esc(t.id)}">ID nusxalash</button>${u?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Mutolaa ↗</a>`:''}</div></article>`}
   if(H.loyiha){const l=H.loyiha;
-    html+=`<article class="nw nw-proj rv"><span class="rk" aria-hidden="true">🚀</span><div><span class="kick">⚙️ Jarayonda</span><h3>${esc(l.t)}</h3><p>${esc(l.d)}</p></div>
+    html+=`<article class="nw nw-proj rv"><span class="rk" aria-hidden="true">🚀</span><div><span class="kick">⚙️ Jarayonda</span><h3>${esc(l.t)}</h3><p>${esc(l.d)}</p>${/^#[a-z0-9-]+$/i.test(l.havola||'')?`<a class="pj-jump" href="${l.havola}">Ishlarimni ko'rish ↓</a>`:''}</div>
       <div class="bars" aria-hidden="true"><i></i><i></i><i></i></div></article>`}
   $('#now').innerHTML=html;
   if(/^\d{4}-\d{2}-\d{2}$/.test(H.yangilangan||'')){const [y,m,d]=H.yangilangan.split('-');$('#hozirSana').textContent=`Oxirgi yangilanish: ${d}.${m}.${y}. Bu bo'lim vaqti-vaqti bilan yangilanadi.`}
+
+  /* ---------- ishlarim: brauzer oynasi ko'rinishidagi loyiha kartalari ---------- */
+  (function(){
+    const box=$('#pjGrid');if(!box)return;
+    const col=c=>/^#[0-9a-f]{3,8}$/i.test(String(c||''))?c:'#3d6bff';
+    const L=Array.isArray(MEN.ishlar)?MEN.ishlar:[];
+    box.innerHTML=L.map((w,i)=>{
+      const url=/^https:\/\//i.test(String(w.url||''))?String(w.url):'';
+      let host='tez orada';try{if(url){const u=new URL(url);host=u.host+(u.pathname.length>1?u.pathname.replace(/\/$/,''):'')}}catch(_){}
+      const lg=w.logo||{},img=/^img\/[a-z0-9._-]+$/i.test(String(lg.rasm||''))?lg.rasm:'';
+      const logo=img?`<img class="pj-logo-img" src="${esc(img)}" alt="${esc(w.nom)} logotipi" width="180" height="196">`
+        :`<span class="pj-logo-mark" style="--bg:${col(lg.bg)};--fg:${col(lg.fg)}" aria-hidden="true">${esc(lg.belgi||'•')}</span>`;
+      const chips=(w.teglar||[]).slice(0,4).map((t,k)=>`<span class="pj-chip k${k}">${esc(t)}</span>`).join('');
+      const tag=url?'a':'div',attr=url?` href="${esc(url)}" target="_blank" rel="noopener noreferrer"`:'';
+      return `<article class="pj${w.qora?' dark':''}" style="--c1:${col(w.rang1)};--c2:${col(w.rang2)};--fon:${col(w.fon)};--d:${i*90}ms">
+        <${tag} class="pj-win"${attr} aria-label="${esc(w.nom)}${url?' — saytni ochish':''}">
+          <span class="pj-bar"><i></i><i></i><i></i><span class="pj-url">${url?'🔒 ':''}${esc(host)}</span></span>
+          <span class="pj-screen"><span class="pj-glow" aria-hidden="true"></span>${logo}${chips}<span class="pj-num" aria-hidden="true">${String(i+1).padStart(2,'0')}</span></span>
+        </${tag}>
+        <div class="pj-info"><span class="kick">${esc(w.turi)}</span><h3>${esc(w.nom)}</h3><p>${esc(w.tavsif)}</p>
+          ${url?`<a class="pj-go" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Saytni ochish <span aria-hidden="true">↗</span></a>`:`<span class="pj-soon">Havola tez orada</span>`}</div>
+      </article>`}).join('');
+    // oynani sichqonchaga qarab 3D egish
+    if(!reduce&&matchMedia('(pointer:fine)').matches)box.querySelectorAll('.pj-win').forEach(w=>{
+      w.addEventListener('pointermove',e=>{const r=w.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;w.style.setProperty('--ry',(x*10)+'deg');w.style.setProperty('--rx',(-y*8)+'deg');w.style.setProperty('--mx',((x+.5)*100)+'%');w.style.setProperty('--my',((y+.5)*100)+'%')});
+      w.addEventListener('pointerleave',()=>{w.style.setProperty('--ry','0deg');w.style.setProperty('--rx','0deg')});
+    });
+  })();
 
   /* ---------- ish joylari ---------- */
   const jb=$('#jobs');

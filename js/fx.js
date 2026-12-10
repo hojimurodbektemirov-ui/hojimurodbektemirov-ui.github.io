@@ -43,7 +43,7 @@
   });
 
   /* ---------- 4. Yorug'lik dog'i ---------- */
-  document.querySelectorAll('.card,.now li,.fcard,.lk,.ct').forEach(c=>c.classList.add('spot'));
+  document.querySelectorAll('.card,.now li,.fcard,.lk,.ct,.nw,.pj').forEach(c=>c.classList.add('spot'));
   if(fine)document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.spot');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--sx',(e.clientX-r.left)+'px');c.style.setProperty('--sy',(e.clientY-r.top)+'px')},{passive:true});
   // fikrlar devori keyin yuklanadi — yangi kartalarni ham belgilaymiz
   const wall=document.getElementById('wall');

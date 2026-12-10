@@ -24,7 +24,7 @@ const MEN = {
     ish: { nom: "Zafar International School", lavozim: "IT va Dasturlash fani ustozi", yil: "2026 – hozir", logo: "img/zis-logo.svg" },
     // Yutuq: orin = egallangan o'rin, top = nechta o'qituvchi ichida
     mukofot: { kichik: "AI Leaders · 2026", loyiha: "Besh Million Sun'iy Intellekt Yetakchilari", turi: "milliy loyihasi", orin: 6, top: 100, sovrin: "$1000", holat: "Hozir yana qatnashyapman" },
-    loyiha: { t: "Turli xil katta loyihalar ustida ishlayapman", d: "Tafsilotlar bilan tez orada shu yerda bo'lishaman." },
+    loyiha: { t: "Turli xil katta loyihalar ustida ishlayapman", d: "Ulardan ba'zilari quyida, \"Ishlarim\" bo'limida 👇", havola: "#ishlar" },
     // kitob: hozir o'qiyotgan kitob nomi (bo'sh qolsa ko'rsatilmaydi)
     mutolaa: { id: "5343128", nik: "@bektemirov_x", kitob: "", url: "https://mutolaa.com/uz" }
   },
@@ -56,6 +56,24 @@ const MEN = {
     { yr: "2026",         em: "🏆", t: "AI Leaders: TOP-100 ichida 6-o'rin", d: "Besh Million Sun'iy Intellekt Yetakchilari milliy loyihasi. $1000 sovrindori.", big: "#6" },
     { yr: "2026 – hozir", em: "🌍", t: "Zafar International School", d: "IT va Dasturlash fani ustozi.", big: "ZIS" },
     { yr: "hozir",        em: "🚀", t: "xojimurodbektemirov.uz", d: "Shaxsiy saytim ishga tushdi. Davomi bor...", big: "∞" }
+  ],
+
+  /* ---------- ISHLARIM (o'zim yaratgan saytlar va platformalar) ---------- */
+  // url bo'sh qolsa, "Ochish" tugmasi chiqmaydi. logo: rasm fayli YOKI belgi (mark)
+  // rang1/rang2 = oyna ichidagi brend ranglari
+  ishlar: [
+    { nom: "Zafar International School", turi: "Maktab veb-sayti", tavsif: "Andijondagi xalqaro maktabning rasmiy sayti: 1–11-sinf, ikki tilli ta'lim, qabul va yangiliklar.",
+      url: "https://zafarschool.netlify.app/", logo: { rasm: "img/zis-logo.svg" }, rang1: "#0f4037", rang2: "#2db34a", fon: "#f1faf3",
+      teglar: ["1–11-sinf", "Xalqaro dastur", "Moslashuvchan dizayn"] },
+    { nom: "ZIS English", turi: "Ingliz tili platformasi", tavsif: "1–11-sinf darslari hamma uchun ochiq; CEFR va IELTS bo'limlari maktab bergan login bilan. O'qituvchilar uchun boshqaruv paneli.",
+      url: "https://xojimurodbektemirov.uz/zis-english/", logo: { belgi: "Z", bg: "#12142F", fg: "#D4FF3A" }, rang1: "#12142F", rang2: "#7c5cff", fon: "#12142F", qora: true,
+      teglar: ["264 so'z talaffuzi", "CEFR A1–C2", "IELTS", "Supabase"] },
+    { nom: "AttestatsiyaPRO", turi: "Attestatsiya trenajyori", tavsif: "Informatika o'qituvchilari attestatsiyasiga tayyorgarlik: 13 mavzu bo'yicha darslar, 417 savol, vaqtli sinov testi va grafikli tahlil.",
+      url: "https://xojimurodbektemirov.uz/attestatsiya/", logo: { belgi: "✓", bg: "#c84b0c", fg: "#ffffff" }, rang1: "#1f2328", rang2: "#c84b0c", fon: "#1f2328", qora: true,
+      teglar: ["417 savol", "13 mavzu", "Oflayn ishlaydi"] },
+    { nom: "ProStudent", turi: "Ta'lim platformasi", tavsif: "O'quvchilar uchun ta'lim platformasi.",
+      url: "", logo: { belgi: "PS", bg: "#0b5fff", fg: "#ffffff" }, rang1: "#0b2a6b", rang2: "#0b5fff", fon: "#eef4ff",
+      teglar: ["O'quvchilar uchun"] }
   ],
 
   /* ---------- ISH JOYLARI ("Men haqimda" kartasida va terminalda) ---------- */
